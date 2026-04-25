@@ -1,0 +1,126 @@
+
+> tmp_app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 1153ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ HEAD /login 200 in 800ms (next.js: 339ms, proxy.ts: 144ms, application-code: 316ms)
+ GET /login 200 in 299ms (next.js: 17ms, proxy.ts: 43ms, application-code: 240ms)
+ GET /login 200 in 72ms (next.js: 4ms, proxy.ts: 8ms, application-code: 60ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="login/" loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/login" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                <SegmentViewNode type="page" pagePath="src/login/...">
+                  <SegmentTrieNode>
+                  <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>
+                    <LoginPage params={Promise} searchParams={Promise}>
+                      <div className="flex min-h...">
+                        <div className="w-full max...">
+                          <h1>
+                          <p>
+                          <form onSubmit={function handleSubmit}>
+                            <div className="mb-4">
+                              <label>
+                              <input
+                                type="email"
+                                value=""
+                                onChange={function onChange}
+                                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm foc..."
+                                required={true}
+-                               style={{caret-color:"transparent"}}
+                              >
+                            <div className="mb-6">
+                              <label>
+                              <input
+                                type="password"
+                                value=""
+                                onChange={function onChange}
+                                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm foc..."
+                                required={true}
+-                               style={{caret-color:"transparent"}}
+                              >
+                            ...
+                ...
+              ...
+
+ GET /login 200 in 77ms (next.js: 5ms, proxy.ts: 8ms, application-code: 65ms)
+ GET /login 200 in 131ms (next.js: 20ms, proxy.ts: 20ms, application-code: 91ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].user.findUnique()` invocation in
+/app/.next/dev/server/chunks/[root-of-the-server]__0_qfnjs._.js:156:159
+
+  153 ;
+  154 async function POST(request) {
+  155     const { email, password } = await request.json();
+→ 156     const user = await {imported module ./src/lib/prisma.ts}["default"].user.findUnique(
+The table `main.User` does not exist in the current database.
+    at <unknown> (src/app/api/auth/login/route.ts:9:34)
+    at async POST (src/app/api/auth/login/route.ts:9:16)
+   7 |   const { email, password } = await request.json();
+   8 |
+>  9 |   const user = await prisma.user.findUnique({
+     |                                  ^
+  10 |     where: { email },
+  11 |   });
+  12 | {
+  code: 'P2021',
+  meta: { modelName: 'User', table: 'main.User' },
+  clientVersion: '6.19.3'
+}
+ POST /api/auth/login 500 in 1398ms (next.js: 352ms, application-code: 1046ms)
+[browser] ⨯ unhandledRejection: SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input
+    at handleSubmit (src/app/login/page.tsx:25:30)
+  23 |       router.push('/dashboard');
+  24 |     } else {
+> 25 |       const data = await res.json();
+     |                              ^
+  26 |       setError(data.error || 'Login failed');
+  27 |     }
+  28 |   };
+ GET /login 200 in 106ms (next.js: 5ms, proxy.ts: 9ms, application-code: 93ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].user.findUnique()` invocation in
+/app/.next/dev/server/chunks/[root-of-the-server]__0_qfnjs._.js:156:159
+
+  153 ;
+  154 async function POST(request) {
+  155     const { email, password } = await request.json();
+→ 156     const user = await {imported module ./src/lib/prisma.ts}["default"].user.findUnique(
+The table `main.User` does not exist in the current database.
+    at <unknown> (src/app/api/auth/login/route.ts:9:34)
+    at async POST (src/app/api/auth/login/route.ts:9:16)
+   7 |   const { email, password } = await request.json();
+   8 |
+>  9 |   const user = await prisma.user.findUnique({
+     |                                  ^
+  10 |     where: { email },
+  11 |   });
+  12 | {
+  code: 'P2021',
+  meta: { modelName: 'User', table: 'main.User' },
+  clientVersion: '6.19.3'
+}
+ POST /api/auth/login 500 in 336ms (next.js: 3ms, application-code: 333ms)
+  Reload env: .env
+[?25h

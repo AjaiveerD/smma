@@ -1,0 +1,17 @@
+
+> tmp_app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 519ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET /login 200 in 666ms (next.js: 280ms, proxy.ts: 129ms, application-code: 257ms)
+ POST /api/auth/login 200 in 387ms (next.js: 155ms, application-code: 232ms)
+ GET /dashboard 200 in 137ms (next.js: 30ms, proxy.ts: 15ms, application-code: 92ms)
+✓ Compiled in 457ms
+ HEAD /api/leads/unsubscribe 400 in 527ms (next.js: 431ms, proxy.ts: 79ms, application-code: 17ms)
+ HEAD /api/webhooks/resend 405 in 194ms (next.js: 177ms, proxy.ts: 7ms, application-code: 9ms)

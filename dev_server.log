@@ -1,0 +1,315 @@
+
+> tmp_app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 526ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+○ Compiling /login ...
+ GET /login 200 in 4.8s (next.js: 4.2s, proxy.ts: 151ms, application-code: 376ms)
+ GET /login 200 in 579ms (next.js: 295ms, proxy.ts: 107ms, application-code: 178ms)
+ POST /api/auth/login 200 in 1009ms (next.js: 761ms, application-code: 248ms)
+ GET /dashboard 200 in 1299ms (next.js: 1117ms, proxy.ts: 19ms, application-code: 163ms)
+ GET /login 200 in 85ms (next.js: 5ms, proxy.ts: 6ms, application-code: 74ms)
+ POST /api/auth/login 200 in 153ms (next.js: 4ms, application-code: 150ms)
+ GET /dashboard 200 in 71ms (next.js: 6ms, proxy.ts: 9ms, application-code: 56ms)
+ GET /dashboard/leads 200 in 50ms (next.js: 6ms, proxy.ts: 12ms, application-code: 32ms)
+ GET /dashboard/campaigns 200 in 47ms (next.js: 4ms, proxy.ts: 9ms, application-code: 33ms)
+ GET /login 200 in 85ms (next.js: 5ms, proxy.ts: 7ms, application-code: 73ms)
+ POST /api/auth/login 200 in 162ms (next.js: 3ms, application-code: 159ms)
+ GET /dashboard 200 in 78ms (next.js: 5ms, proxy.ts: 11ms, application-code: 63ms)
+ GET /dashboard/leads 200 in 39ms (next.js: 4ms, proxy.ts: 8ms, application-code: 27ms)
+ GET /dashboard/campaigns 200 in 51ms (next.js: 5ms, proxy.ts: 7ms, application-code: 40ms)
+ GET /api/campaigns 200 in 27ms (next.js: 5ms, proxy.ts: 10ms, application-code: 12ms)
+ GET /api/leads 200 in 27ms (next.js: 10ms, proxy.ts: 8ms, application-code: 8ms)
+ GET /api/leads 200 in 31ms (next.js: 10ms, proxy.ts: 6ms, application-code: 15ms)
+ GET /api/campaigns 200 in 38ms (next.js: 17ms, proxy.ts: 7ms, application-code: 13ms)
+✓ Compiled in 1296ms
+✓ Compiled in 39ms
+ GET /login 200 in 2.1s (next.js: 1176ms, proxy.ts: 418ms, application-code: 529ms)
+ POST /api/auth/login 200 in 410ms (next.js: 150ms, application-code: 260ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 {imported module ./src/lib/prisma.ts}["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at async DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }  {
+  code: 'P2022',
+  meta: { modelName: 'Campaign', column: 'main.Campaign.subject' },
+  clientVersion: '6.19.3',
+  digest: '1676461465'
+}
+ GET /dashboard 200 in 359ms (next.js: 32ms, proxy.ts: 14ms, application-code: 314ms)
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at Function.all (<anonymous>:1:21)
+    at DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​DashboardPage' cannot have a negative time stamp.
+ GET /login 200 in 85ms (next.js: 5ms, proxy.ts: 6ms, application-code: 75ms)
+ GET /login 200 in 67ms (next.js: 4ms, proxy.ts: 5ms, application-code: 58ms)
+ POST /api/auth/login 200 in 167ms (next.js: 3ms, application-code: 164ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 {imported module ./src/lib/prisma.ts}["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at async DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }  {
+  code: 'P2022',
+  meta: { modelName: 'Campaign', column: 'main.Campaign.subject' },
+  clientVersion: '6.19.3',
+  digest: '1676461465'
+}
+ GET /dashboard 200 in 216ms (next.js: 4ms, proxy.ts: 9ms, application-code: 202ms)
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at Function.all (<anonymous>:1:21)
+    at DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​DashboardPage' cannot have a negative time stamp.
+ GET /login 200 in 60ms (next.js: 4ms, proxy.ts: 6ms, application-code: 50ms)
+ GET /login 200 in 86ms (next.js: 4ms, proxy.ts: 4ms, application-code: 78ms)
+ POST /api/auth/login 200 in 148ms (next.js: 3ms, application-code: 145ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 {imported module ./src/lib/prisma.ts}["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at async DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }  {
+  code: 'P2022',
+  meta: { modelName: 'Campaign', column: 'main.Campaign.subject' },
+  clientVersion: '6.19.3',
+  digest: '1676461465'
+}
+ GET /dashboard 200 in 155ms (next.js: 4ms, proxy.ts: 8ms, application-code: 144ms)
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at Function.all (<anonymous>:1:21)
+    at DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​DashboardPage' cannot have a negative time stamp.
+ GET /login 200 in 71ms (next.js: 5ms, proxy.ts: 8ms, application-code: 58ms)
+ GET /login 200 in 75ms (next.js: 4ms, proxy.ts: 6ms, application-code: 65ms)
+ POST /api/auth/login 200 in 184ms (next.js: 3ms, application-code: 181ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 {imported module ./src/lib/prisma.ts}["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at async DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }  {
+  code: 'P2022',
+  meta: { modelName: 'Campaign', column: 'main.Campaign.subject' },
+  clientVersion: '6.19.3',
+  digest: '1676461465'
+}
+ GET /dashboard 200 in 212ms (next.js: 3ms, proxy.ts: 6ms, application-code: 202ms)
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at Function.all (<anonymous>:1:21)
+    at DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​DashboardPage' cannot have a negative time stamp.
+ GET /login 200 in 83ms (next.js: 4ms, proxy.ts: 8ms, application-code: 71ms)
+ GET /login 200 in 79ms (next.js: 7ms, proxy.ts: 6ms, application-code: 66ms)
+ POST /api/auth/login 200 in 176ms (next.js: 3ms, application-code: 173ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 {imported module ./src/lib/prisma.ts}["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at async DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }  {
+  code: 'P2022',
+  meta: { modelName: 'Campaign', column: 'main.Campaign.subject' },
+  clientVersion: '6.19.3',
+  digest: '1676461465'
+}
+ GET /dashboard 200 in 184ms (next.js: 5ms, proxy.ts: 9ms, application-code: 170ms)
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at Function.all (<anonymous>:1:21)
+    at DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​DashboardPage' cannot have a negative time stamp.
+ GET /login 200 in 57ms (next.js: 4ms, proxy.ts: 7ms, application-code: 46ms)
+ GET /login 200 in 67ms (next.js: 4ms, proxy.ts: 4ms, application-code: 59ms)
+ POST /api/auth/login 200 in 166ms (next.js: 3ms, application-code: 163ms)
+⨯ Error [PrismaClientKnownRequestError]:
+Invalid `{imported module ./src/lib/prisma.ts}["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 {imported module ./src/lib/prisma.ts}["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at async DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }  {
+  code: 'P2022',
+  meta: { modelName: 'Campaign', column: 'main.Campaign.subject' },
+  clientVersion: '6.19.3',
+  digest: '1676461465'
+}
+ GET /dashboard 200 in 173ms (next.js: 4ms, proxy.ts: 8ms, application-code: 161ms)
+[browser] Uncaught PrismaClientKnownRequestError:
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany()` invocation in
+/app/.next/dev/server/chunks/ssr/[root-of-the-server]__0jmtf~q._.js:82:146
+
+  79         createdAt: 'desc'
+  80     }
+  81 }),
+→ 82 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$prisma$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"].campaign.findMany(
+The column `main.Campaign.subject` does not exist in the current database.
+    at <unknown> (src/app/dashboard/page.tsx:20:21)
+    at Function.all (<anonymous>:1:21)
+    at DashboardPage (src/app/dashboard/page.tsx:14:7)
+  18 |     prisma.campaignLead.count({ where: { status: { in: ['PENDING', 'IN_PROGRESS'] } } }),
+  19 |     prisma.lead.findMany({ take: 5, orderBy: { createdAt: 'desc' } }),
+> 20 |     prisma.campaign.findMany({
+     |                     ^
+  21 |         where: { status: 'ACTIVE' },
+  22 |         take: 3,
+  23 |         include: { _count: { select: { leads: true } } }
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​DashboardPage' cannot have a negative time stamp.
+ GET /login 200 in 53ms (next.js: 4ms, proxy.ts: 6ms, application-code: 44ms)
+[?25h
